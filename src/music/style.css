@@ -431,7 +431,6 @@ ul.episode-grid { margin: 0; }
     grid-auto-columns: var(--mobile-shelf-card-size);
     gap: var(--spacing-12);
     margin-inline-end: calc(-1 * var(--layout-page-margin));
-    padding-block: var(--spacing-4) var(--spacing-8);
     padding-inline-end: var(--layout-page-margin);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
