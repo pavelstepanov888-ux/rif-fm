@@ -1,10 +1,9 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { asset } from '../assets';
-import type { StationSection } from '../music/navigation';
+import { journalHref, type StationSection } from '../music/navigation';
 import { Button } from './ui';
 
 const stationLinks = [
-  { id: 'schedule', title: 'Расписание' },
   { id: 'contacts', title: 'Контакты' },
   { id: 'about', title: 'О радиостанции' },
 ];
@@ -32,12 +31,14 @@ export function Header({ writeToAirOpen, onWriteToAir, stationUrl = '', musicHre
 
   return <header className={`header${musicHref ? ' header--with-music' : ''}${scrolled ? ' header--scrolled' : ''}`} data-figma-component="639:18784">
     <div className="container header__inner">
-      <a className="brand" href={homeHref} aria-label="Риф FM — на главную"><img src={asset('logo-header.svg')} width="135" height="64" alt="Риф FM" /></a>
+      <a className="brand" href={homeHref} aria-label="Риф Fm — на главную"><img src={asset('logo-header.svg')} width="135" height="64" alt="Риф Fm" /></a>
       <nav aria-label="Основная навигация">
         <a href={homeHref} aria-current={activeSection === 'air' ? 'page' : undefined}>Эфир</a>
         {musicHref && <a href={musicHref} aria-current={activeSection === 'music' ? 'page' : undefined}>Музыка</a>}
         {programsHref && <a href={programsHref} aria-current={activeSection === 'programs' ? 'page' : undefined}>Программы</a>}
         {guestsHref && <a href={guestsHref} aria-current={activeSection === 'guests' ? 'page' : undefined}>Гости</a>}
+        <a href={`${stationUrl}#schedule`}>Расписание</a>
+        {musicHref && <a href={journalHref} aria-current={activeSection === 'journal' ? 'page' : undefined}>Журнал</a>}
         {stationLinks.map(({ id, title }) => <a key={id} href={`${stationUrl}#${id}`}>{title}</a>)}
       </nav>
       <div className="header__slot">

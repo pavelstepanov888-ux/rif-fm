@@ -45,7 +45,7 @@ type Article = {
 
 export const articles: Record<string, Article> = {
   'studio-story': {
-    author: 'Редакция Риф FM', date: '16 ноября', time: '4 мин',
+    author: 'Редакция Риф Fm', date: '16 ноября', time: '4 мин',
     chapters: [
       {
         title: 'До первого слова',
@@ -85,7 +85,7 @@ export const articles: Record<string, Article> = {
     ],
   },
   'words-story': {
-    author: 'Редакция Риф FM', date: '13 ноября', time: '3 мин',
+    author: 'Редакция Риф Fm', date: '13 ноября', time: '3 мин',
     chapters: [
       {
         title: 'Прочитать вслух',
@@ -121,7 +121,7 @@ export const articles: Record<string, Article> = {
     ],
   },
   'sade-story': {
-    author: 'Редакция Риф FM', date: '14 ноября', time: '3 мин',
+    author: 'Редакция Риф Fm', date: '14 ноября', time: '3 мин',
     chapters: [
       {
         title: 'Дайте прозвучать вступлению',
@@ -153,12 +153,12 @@ export const articles: Record<string, Article> = {
     ],
   },
   'sade-news': {
-    author: 'Редакция Риф FM', date: '10 ноября', time: '2 мин',
+    author: 'Редакция Риф Fm', date: '10 ноября', time: '2 мин',
     chapters: [
       {
         title: 'С чего начать',
         blocks: [
-          'В демонстрационной фонотеке Риф FM собрали подборку для знакомства с Sade. Она начинается со Smooth Operator и ведёт к альбому Diamond Life, заметке о внимательном слушании и выпуску «Истории одной песни». Материалы можно открывать в любом порядке. Если у вас несколько минут, начните с одной записи и выберите, куда хочется пойти дальше.',
+          'В демонстрационной фонотеке Риф Fm собрали подборку для знакомства с Sade. Она начинается со Smooth Operator и ведёт к альбому Diamond Life, заметке о внимательном слушании и выпуску «Истории одной песни». Материалы можно открывать в любом порядке. Если у вас несколько минут, начните с одной записи и выберите, куда хочется пойти дальше.',
           { reference: 'smooth-operator' },
           'По ссылке откроется поиск песни в музыкальном сервисе. После прослушивания можно вернуться в фонотеку и открыть карточку Diamond Life. В ней перечислены композиции, с которых удобно продолжить знакомство, в том числе Your Love Is King и Hang On to Your Love.',
           { item: 'diamond' },
@@ -179,7 +179,7 @@ export const articles: Record<string, Article> = {
     ],
   },
   'guitar-story': {
-    author: 'Редакция Риф FM', date: '12 ноября', time: '3 мин',
+    author: 'Редакция Риф Fm', date: '12 ноября', time: '3 мин',
     chapters: [
       {
         title: 'С чего всё начинается',
@@ -212,7 +212,7 @@ export const articles: Record<string, Article> = {
     ],
   },
   'melody-story': {
-    author: 'Редакция Риф FM', date: '11 ноября', time: '2 мин',
+    author: 'Редакция Риф Fm', date: '11 ноября', time: '2 мин',
     chapters: [
       {
         title: 'Что запоминается первым',

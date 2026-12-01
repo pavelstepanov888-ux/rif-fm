@@ -42,7 +42,7 @@ export function Heading({ first, script, level = 2, size = level }: { first: str
   const singleWord = /^\S+$/.test(title);
   return <Tag className={`heading heading--${size}`}>
     <span>{singleWord ? title : first}</span>
-    {!singleWord && <span className="heading__script">{script}<img src={asset('underline.svg')} alt="" /></span>}
+    {!singleWord && <span className="heading__script" data-capitalized={/^\p{Lu}/u.test(script) || undefined}>{script}<img src={asset('underline.svg')} alt="" /></span>}
   </Tag>;
 }
 
@@ -53,7 +53,9 @@ export function Volume({ value, onChange }: { value: number; onChange: (value: n
   </div>;
 }
 
-export function Dialog({ children, label, onClose, className = '', closeOnBackdrop = true, animated = false }: { children: ReactNode | ((close: () => void) => ReactNode); label: string; onClose: () => void; className?: string; closeOnBackdrop?: boolean; animated?: boolean }) {
+type DialogContent = ReactNode | ((close: () => void) => ReactNode);
+
+export function Dialog({ children, label, onClose, className = '', closeOnBackdrop = true, animated = false }: { children: DialogContent; label: string; onClose: () => void; className?: string; closeOnBackdrop?: boolean; animated?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const onCloseRef = useRef(onClose);
   const closeRequested = useRef(false);
@@ -94,4 +96,23 @@ export function Dialog({ children, label, onClose, className = '', closeOnBackdr
     };
   }, [animated]);
   return <dialog ref={ref} className={`dialog ${animated ? 'fullscreen-dialog' : ''} ${className}`} data-phase={animated ? phase : undefined} aria-label={label} onCancel={e => { e.preventDefault(); requestClose(); }} onClick={e => { if(closeOnBackdrop && e.target === e.currentTarget) requestClose(); }} onTransitionEnd={e => { if (closeRequested.current && e.target === e.currentTarget && e.propertyName === 'opacity') completeClose(); }}>{typeof children === 'function' ? children(requestClose) : children}</dialog>;
+}
+
+export function BottomSheet({ title, onClose, className = '', header, children }: {
+  title: string;
+  onClose: () => void;
+  className?: string;
+  header?: ReactNode;
+  children: DialogContent;
+}) {
+  return <Dialog label={title} onClose={onClose} className={`bottom-sheet ${className}`} animated>
+    {close => <div className="bottom-sheet__content">
+      <div className="bottom-sheet__handle" aria-hidden="true" />
+      <div className="bottom-sheet__header">
+        {header ?? <h2>{title}</h2>}
+        <Button type="button" variant="secondary" icon="close" iconOnly aria-label="Закрыть" onClick={close} />
+      </div>
+      {typeof children === 'function' ? children(close) : children}
+    </div>}
+  </Dialog>;
 }

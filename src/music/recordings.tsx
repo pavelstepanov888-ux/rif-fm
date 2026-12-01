@@ -49,10 +49,10 @@ const timeLabel = (seconds: number) => Math.floor(seconds / 60) + ':' + String(M
 
 export function RecordingPlayer({ recordings, stationUrl }: { recordings: RecordingState; stationUrl?: string }) {
   const { current, playing, volume, elapsed, duration, mediaError, play, seek, setVolume, clear } = recordings;
-  return <aside className="music-player container" aria-label={current ? 'Плеер записи' : 'Плеер Риф FM'}>
+  return <aside className="music-player container" aria-label={current ? 'Плеер записи' : 'Плеер Риф Fm'}>
     {current ? <Button icon={playing ? 'pause' : 'play'} iconOnly aria-label={playing ? 'Приостановить запись' : 'Воспроизвести запись'} onClick={() => play(current)}/> :
       <a className="button button--primary button--icon button--m" href={stationUrl} aria-label="Слушать прямой эфир"><Icon name="play"/></a>}
-    <div className="player-label"><strong>{current?.title ?? 'Риф FM'}</strong><span>{mediaError ? 'Не удалось воспроизвести запись' : current?.subtitle ?? 'Прямой эфир · 95,2 FM'}</span></div>
+    <div className="player-label"><strong>{current?.title ?? 'Риф Fm'}</strong><span>{mediaError ? 'Не удалось воспроизвести запись' : current?.subtitle ?? 'Прямой эфир · 95,2 Fm'}</span></div>
     {current ? <div className="player-progress"><input aria-label="Позиция записи" type="range" min={0} max={duration || 1} step={.1} value={elapsed} onChange={(event) => seek(Number(event.target.value))}/><span>{timeLabel(elapsed)} / {timeLabel(duration)}</span></div> : <Wave/>}
     {current && <div className="player-volume"><Volume value={volume} onChange={setVolume}/></div>}
     {current ? <Button variant="secondary" onClick={clear}>К эфиру</Button> : <a className="button button--secondary button--m player-records" href={musicHref('catalog', 'episode')}>Записи эфиров</a>}

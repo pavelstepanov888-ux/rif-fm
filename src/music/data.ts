@@ -1,13 +1,16 @@
 export const articleSection = {
   id: 'article', title: 'Истории', script: 'о музыке', label: 'Статья', desktopColumns: 3,
 } as const;
+export const programSection = {
+  id: 'program', title: 'Музыкальные', script: 'программы', label: 'Программа', desktopColumns: 5,
+} as const;
 const artistSection = { id: 'artist', title: '', script: 'Артисты', label: 'Артист', desktopColumns: 5 } as const;
-export const guestSection = { id: 'guest', title: 'Гости', script: 'Риф ФМ', label: 'Гость', desktopColumns: artistSection.desktopColumns } as const;
+export const guestSection = { id: 'guest', title: 'Гости', script: 'Риф Fm', label: 'Гость', desktopColumns: artistSection.desktopColumns } as const;
 
 export const sections = [
   articleSection,
   { id: 'release', title: 'Новая музыка и', script: 'релизы', label: 'Релиз', desktopColumns: 5 },
-  { id: 'program', title: 'Музыкальные', script: 'программы', label: 'Программа', desktopColumns: 5 },
+  programSection,
   { id: 'episode', title: 'Записи', script: 'эфиров', label: 'Запись эфира', desktopColumns: 5 },
   artistSection,
 ] as const;
@@ -17,6 +20,7 @@ export type Item = {
   title: string;
   subtitle: string;
   image: string;
+  textlessImage?: string;
   coverScale?: number;
   coverPosition?: string;
   direction?: string;
@@ -35,6 +39,26 @@ const wordsStoryDescription = 'Одни и те же строки можно п�
 
 export const featuredIds: Record<string, string[]> = {
   release: ['apina-dance', 'september-zoloto', 'rubalskaya-dama', 'syutkin-to-chto-nado', 'notebook'],
+};
+
+export const releaseArtistPortraits: Record<string, string> = {
+  'Алёна Апина': 'avatar-apina.jpg',
+  'Группа «Сентябрь»': 'portrait-september-studio.webp',
+  // Anton Dorin, cropped and resized, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:Alexandr_Dobronravov.jpg
+  // https://creativecommons.org/licenses/by-sa/4.0/
+  'Александр Добронравов': 'avatar-dobronravov.jpg',
+  'Валерий Сюткин': 'avatar-syutkin.jpg',
+  // Shawn Miller / Library of Congress, CC0: https://commons.wikimedia.org/wiki/File:Herbie_Hancock_2023.jpg
+  'Herbie Hancock': 'avatar-hancock.jpg',
+  'Norah Jones': 'portrait-norah.jpg',
+  Sting: 'portrait-sting.jpg',
+  // Elaina Finkelstein / Library of Congress, CC0: https://commons.wikimedia.org/wiki/File:Cyndi_Lauper_March_2023.jpg
+  'Cyndi Lauper': 'avatar-lauper.jpg',
+  // Mick Hucknall, from the Simply Red artist profile: https://music.apple.com/us/artist/simply-red/163002
+  'Simply Red': 'avatar-simply-red.jpg',
+  'Булат Окуджава': 'avatar-okudzhava.jpg',
+  Sade: 'portrait-sade.jpg',
+  'George Michael': 'portrait-george.jpg',
 };
 
 export const items: Item[] = [
@@ -66,12 +90,12 @@ export const items: Item[] = [
   // https://september-group.ru/music/zoloto
   {id:'september-zoloto',type:'release',title:'Золото осени',subtitle:'Группа «Сентябрь»',image:'album-september-zoloto.jpg',direction:'Поп-музыка',description:'Альбом группы «Сентябрь» с лирическими песнями о любви и встречах.',related:['september','song-story']},
   // https://music.apple.com/us/album/1840882222
-  {id:'rubalskaya-dama',type:'release',title:'Лариса, Вы прекрасная дама!',subtitle:'Лариса Рубальская · Александр Добронравов',image:'album-rubalskaya.jpg',direction:'Поп-музыка',description:'Совместный альбом Александра Добронравова и Ларисы Рубальской. Слушаем песни, в которых встречаются музыка и поэзия.',related:['words-story']},
+  {id:'rubalskaya-dama',type:'release',title:'Лариса, Вы прекрасная дама!',subtitle:'Александр Добронравов',image:'album-rubalskaya.jpg',direction:'Поп-музыка',description:'Совместный альбом Александра Добронравова и Ларисы Рубальской. Слушаем песни, в которых встречаются музыка и поэзия.',related:['words-story']},
   // https://music.apple.com/ru/album/1124021389
   {id:'syutkin-to-chto-nado',type:'release',title:'То, что надо',subtitle:'Валерий Сюткин',image:'album-syutkin-to-chto-nado.jpg',direction:'Поп-музыка',description:'Альбом Валерия Сюткина «То, что надо». Мелодии и ритмы для знакомства с сольными записями музыканта.',related:['calendar-sheet']},
   // Fictional guest profiles and generated portraits for the local prototype.
   {id:'mikhail',type:'guest',title:'Михаил Александров',subtitle:'Музыкальный журналист',image:'guest-mikhail.webp',description:'В студии Михаил рассказывает, как по первым строкам и аранжировке можно восстановить историю песни. Для эфира он выбирает композиции, которые звучат по-новому, если знать обстоятельства их записи.',related:['studio-story','words-story']},
-  {id:'elena-sokolova',type:'guest',title:'Елена Соколова',subtitle:'Художница',image:'guest-elena.webp',description:'Елена пишет городские пейзажи и делает наброски на концертах. В гостях у Риф ФМ она рассказывает, как музыка помогает ей выбрать цвет и найти ритм в рисунке.'},
+  {id:'elena-sokolova',type:'guest',title:'Елена Соколова',subtitle:'Художница',image:'guest-elena.webp',description:'Елена пишет городские пейзажи и делает наброски на концертах. В гостях у Риф Fm она рассказывает, как музыка помогает ей выбрать цвет и найти ритм в рисунке.'},
   {id:'andrey-lavrov',type:'guest',title:'Андрей Лавров',subtitle:'Певец',image:'guest-andrey.webp',description:'Андрей поёт в небольших залах и собирает акустическую программу. В эфире он говорит о том, как меняет подачу песни, когда слышит реакцию зрителей.'},
   {id:'vera-lebedeva',type:'guest',title:'Вера Лебедева',subtitle:'Поэтесса',image:'guest-vera.webp',description:'Вера пишет стихи и читает их на камерных встречах. В студии она разбирает, где нужна пауза и что меняется в строке, когда её начинают петь.',related:['words-story']},
   {id:'nikita-orlov',type:'guest',title:'Никита Орлов',subtitle:'Звукорежиссёр',image:'guest-nikita.webp',description:'Никита работает с живым звуком и студийными записями. В эфире он показывает, как положение микрофона, баланс инструментов и естественный шум комнаты меняют ощущение от песни.'},
@@ -90,9 +114,9 @@ export const items: Item[] = [
   {id:'come-away',type:'release',title:'Come Away With Me',subtitle:'Norah Jones',image:'album-norah-jones.jpg',coverScale:1.09,direction:'Поп-музыка',description:'Музыка для вечера, в котором можно никуда не торопиться.',related:['soul-night']},
   {id:'ladies',type:'release',title:'Ladies & Gentlemen',subtitle:'George Michael',image:'album-george-michael.jpg',direction:'Поп-музыка',description:'Песни, которые остаются рядом. Подборка для нового знакомства с известным голосом.',related:['song-story']},
   // Artwork from the Tilda home and schedule pages, with titles rendered by MusicCover.
-  {id:'song-story',type:'program',title:'История одной песни',subtitle:'Игорь Федоров',image:'tilda-program-story-art.webp',direction:'Поп-музыка',extraDirections:['Советская эстрада','Авторская песня','Романс'],description:'Как родилась знакомая мелодия, что вдохновляло её авторов и кто первым спел эту песню? В каждом выпуске Игорь Федоров и гость студии разбирают одну композицию. Они возвращаются к истории её создания, вслушиваются в слова и обращают внимание на детали, которые легко пропустить, даже если знаешь песню наизусть.',related:['melody-episode','studio-talk','melody-story','studio-story']},
-  {id:'author-hour',type:'program',title:'Стихи на каждый день',subtitle:'Игорь Федоров',image:'tilda-program-poetry-art.webp',direction:'Авторская песня',description:'Ведущие и гости студии читают вслух любимые и малоизвестные стихи. В эфире звучат и песни, написанные на эти строки. Слушаем, как меняется интонация одного и того же текста, когда к словам добавляется мелодия, и какие строки после этого запоминаются по-новому.',related:['poetry-episode','words-story','notebook']},
-  {id:'calendar-sheet',type:'program',title:'Лист календаря',subtitle:'Этот день в истории музыки',image:'tilda-program-calendar-art.webp',direction:'Поп-музыка',extraDirections:['Советская эстрада','Романс'],description:'Вспоминаем, что произошло в этот день в истории музыки. Кто из любимых исполнителей родился, какие записи вышли и какие песни прозвучали впервые. За каждой датой есть история, а за знакомой записью — момент, когда её услышали впервые. Возвращаемся к этим событиям через музыку.',related:['road-episode','guitar-story']},
+  {id:'song-story',type:'program',title:'История одной песни',subtitle:'Игорь Федоров',image:'tilda-program-story-art.webp',textlessImage:'tilda-program-story-art-v2.jpg',direction:'Поп-музыка',extraDirections:['Советская эстрада','Авторская песня','Романс'],description:'Как родилась знакомая мелодия, что вдохновляло её авторов и кто первым спел эту песню? В каждом выпуске Игорь Федоров и гость студии разбирают одну композицию. Они возвращаются к истории её создания, вслушиваются в слова и обращают внимание на детали, которые легко пропустить, даже если знаешь песню наизусть.',related:['melody-episode','studio-talk','melody-story','studio-story']},
+  {id:'author-hour',type:'program',title:'Стихи на каждый день',subtitle:'Игорь Федоров',image:'tilda-program-poetry-art.webp',textlessImage:'tilda-program-poetry-art-v2.jpg',direction:'Авторская песня',description:'Ведущие и гости студии читают вслух любимые и малоизвестные стихи. В эфире звучат и песни, написанные на эти строки. Слушаем, как меняется интонация одного и того же текста, когда к словам добавляется мелодия, и какие строки после этого запоминаются по-новому.',related:['poetry-episode','words-story','notebook']},
+  {id:'calendar-sheet',type:'program',title:'Лист календаря',subtitle:'Этот день в истории музыки',image:'tilda-program-calendar-art.webp',textlessImage:'tilda-program-calendar-art-v2.jpg',direction:'Поп-музыка',extraDirections:['Советская эстрада','Романс'],description:'Вспоминаем, что произошло в этот день в истории музыки. Кто из любимых исполнителей родился, какие записи вышли и какие песни прозвучали впервые. За каждой датой есть история, а за знакомой записью — момент, когда её услышали впервые. Возвращаемся к этим событиям через музыку.',related:['road-episode','guitar-story']},
   {id:'soul-night',type:'episode',title:'Голоса тихого вечера',subtitle:'История одной песни',image:episodeCover,direction:'Поп-музыка',format:'audio',host:'Игорь Федоров',guestIds:['mikhail','andrey-lavrov'],duration:'42:18',airedAt:'2026-11-11T10:00:00+03:00',description:'Разговор о том, почему спокойная музыка порой говорит громче любых слов.',related:['song-story','come-away','krutoy']},
   {id:'studio-talk',type:'episode',title:'Песня начинается с истории',subtitle:'В гостях Михаил Александров',image:episodeCover,direction:'Авторская песня',format:'video',host:'Игорь Федоров',guestIds:['mikhail','elena-sokolova'],duration:'36:24',airedAt:'2026-11-13T10:00:00+03:00',description:'Встреча в студии: об авторах, первых строчках и песнях, которые помнишь всю жизнь.',related:['song-story','words-story','boyarsky']},
   {id:'melody-episode',type:'episode',title:'Почему мы узнаём мелодию',subtitle:'История одной песни',image:episodeCover,direction:'Поп-музыка',format:'audio',host:'Игорь Федоров',guestIds:['mikhail','nikita-orlov'],duration:'28:40',airedAt:'2026-11-12T10:00:00+03:00',description:'Обсуждаем, какие детали делают песню узнаваемой.',related:['song-story','aguzarova']},
@@ -106,7 +130,7 @@ export const items: Item[] = [
   // Concert photograph from https://www.kinoafisha.info/events/mihail-boyarskiy--artist-scenicheskogo-temperamenta/
   { id:'studio-story', type:'article', title:'У микрофона', subtitle:'Фотоистория из студии', image:'boyarsky-stage.jpg', coverPosition:'center 12%', direction:'Авторская песня', description:'Что происходит в студии за несколько минут до эфира? Заглядываем за стекло и листаем рабочие заметки.', related:['studio-talk','words-story','author-hour','mikhail','boyarsky'] },
   // Group photograph from https://tunnel.ru/post-gruppa-sentyabr-ot-sentyabrya-do-sentyabrya-2022
-  { id:'sade-news', type:'article', title:'Sade в фонотеке Риф FM', subtitle:'Новость редакции', image:'september-group-photo.jpg', coverPosition:'center 25%', direction:'Поп-музыка', description:'В демонстрационной фонотеке собрали записи и материалы, с которых можно начать знакомство с Sade.', related:['diamond','sade-story'] },
+  { id:'sade-news', type:'article', title:'Sade в фонотеке Риф Fm', subtitle:'Новость редакции', image:'september-group-photo.jpg', coverPosition:'center 25%', direction:'Поп-музыка', description:'В демонстрационной фонотеке собрали записи и материалы, с которых можно начать знакомство с Sade.', related:['diamond','sade-story'] },
 ];
 
 const rubalskayaPreview = { image: 'portrait-rubalskaya.png', position: 'left center', scale: 2.25, translate: '28% 56%' };

@@ -15,3 +15,125 @@
 }
 
 :root .header__write-to-air:active { filter: brightness(.94); }
+
+@font-face {
+  font-family: Montserrat;
+  src: url('/fonts/montserrat-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Great Vibes Cyrillic';
+  src: url('/fonts/great-vibes-cyrillic.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root[data-prototype-version="2"] {
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  --text-secondary: #0067c5;
+  --text-accent-secondary: var(--text-secondary);
+  --typography-h1-size: 68px;
+  --typography-h1-line-height: 70px;
+  --compact-title-size: 16px;
+  --compact-title-line-height: 22px;
+  --compact-caption-size: 14px;
+}
+
+@media (max-width: 767px) {
+  :root[data-prototype-version="2"] {
+    --typography-h1-size: 34px;
+    --typography-h1-line-height: 38px;
+    --compact-title-size: 14px;
+    --compact-title-line-height: 20px;
+    --compact-caption-size: 13px;
+  }
+}
+
+:root[data-prototype-version="2"] .article-chapter blockquote p {
+  font-family: inherit;
+}
+
+:root[data-prototype-version="2"] :is(h3, h4, h5, h6, :where(#article-toc-heading)) {
+  font-weight: 600;
+}
+
+:root[data-prototype-version="2"] :is(h1, h2) {
+  font-family: Montserrat, Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+}
+
+[data-prototype-version="2"] :is(h1.heading--2, .article-heading h1, .detail-copy h1) {
+  font-size: calc(var(--typography-h2-size) - var(--spacing-2));
+  line-height: calc(var(--typography-h2-line-height) - var(--spacing-2));
+}
+
+[data-prototype-version="2"] :is(
+  .card-copy h3, .episode-card__copy h3, .object-copy strong, .contact-card h3, .direction-label strong,
+  .hosts__names strong, .now-playing__track strong, .player-info strong, .player-label strong,
+  .up-next strong, .schedule-list strong, .playlist-track__info strong, .track strong, .credit strong
+) {
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--compact-title-size);
+  line-height: var(--compact-title-line-height);
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+[data-prototype-version="2"] :is(
+  .card-copy p, .episode-card__meta, .episode-card__copy p, .episode-card__copy time, .object-copy small,
+  .contact-card p, .hosts__names span, .now-playing__track p, .player-info span, .player-label span,
+  .up-next span, .schedule-list span, .detail-time, .playlist-track__info span, .track small,
+  .credit > span:not(.avatar)
+) {
+  font-family: Inter, 'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--compact-caption-size);
+  line-height: var(--typography-p3-medium-line-height);
+  font-weight: 500;
+  color: var(--music-caption-text);
+}
+
+[data-prototype-version="2"] :is(.card-copy, .object-copy) .eyebrow {
+  font-size: var(--compact-caption-size);
+}
+
+[data-prototype-version="2"] :is(h1, h2):not(.heading),
+[data-prototype-version="2"] :is(h1, h2).heading > span:first-child {
+  letter-spacing: -.05em;
+}
+
+:root[data-prototype-version="2"] :is(.heading__script, .slogan) {
+  font-family: 'Great Vibes Cyrillic', cursive;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+:root[data-prototype-version="2"] .heading .heading__script {
+  font-size: 1.45em;
+  line-height: 1;
+  color: var(--rif-075192);
+}
+
+:root[data-prototype-version="2"] .heading .heading__script[data-capitalized] {
+  font-size: 1.55em;
+}
+
+[data-prototype-version="2"] .heading__script > img {
+  display: none;
+}
+
+[data-prototype-version="2"] .music-title .heading--1 {
+  align-items: baseline;
+}
+
+[data-prototype-version="2"] .music-title .heading--1 .heading__script {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  [data-prototype-version="2"] .shelf-heading.section__header {
+    align-items: baseline;
+  }
+}
