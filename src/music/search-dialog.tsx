@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { Button, Dialog, Icon } from '../components/ui';
-import type { Item } from './data';
+import { editorialIds, items, pick, type Item } from './data';
 import { CatalogGrid, Shelf, shelfPreviewLimit } from './music';
 import type { MusicRoute } from './navigation';
 import { normalizeSearch, searchCatalog } from './search';
@@ -14,6 +14,10 @@ const categories: { id: Item['type']; label: string; fromCatalog?: MusicRoute['f
   { id: 'episode', label: 'Записи эфиров' },
 ];
 const filters = [{ id: 'all', label: 'Все' } as const, ...categories];
+const editorialArticles = [
+  ...pick(editorialIds),
+  ...items.filter(item => item.type === 'article' && !editorialIds.includes(item.id)),
+];
 
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -76,15 +80,19 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
           aria-label="Закрыть поиск" onClick={close} />
       </div>
       <span className="visually-hidden" role="status">{hasQuery && (shown.length ? `Найдено ${shown.length}` : 'Ничего не найдено')}</span>
-      {hasQuery && <div className="search-dialog__content" ref={results}>
-        <div className="directions--switcher search-dialog__filters" role="group" aria-label="Тип результатов">
+      {(hasQuery || width < 768) && <div className="search-dialog__content" ref={results}>
+        {hasQuery && <div className="directions--switcher search-dialog__filters" role="group" aria-label="Тип результатов">
           {filters.map(({ id, label }) => <button key={id} className="direction-tile" type="button"
             data-search-filter={id} aria-pressed={selected === id} onClick={() => setSelected(id)}>
             <span className="direction-label"><strong>{label}</strong></span>
           </button>)}
-        </div>
+        </div>}
         <div className="music-main search-dialog__results" onClick={openResult}>
-          {!shown.length ? <div className="empty"><h2>Ничего не найдено</h2></div>
+          {!hasQuery ? <section className="search-dialog__editorial" aria-labelledby="search-editorial-title">
+              <div className="shelf-heading section__header"><h2 id="search-editorial-title">Выбор редакции</h2></div>
+              <CatalogGrid type="article" fromCatalog="journal" list={editorialArticles} />
+            </section>
+            : !shown.length ? <div className="empty"><h2>Ничего не найдено</h2></div>
             : category ? <CatalogGrid type={category.id} list={shown} fromCatalog={category.fromCatalog} />
               : categories.map(({ id, label, fromCatalog }) => <Shelf key={id} title={label} fromCatalog={fromCatalog}
                 list={matches.filter(item => item.type === id)} previewLimit={shelfPreviewLimit(id, width)}

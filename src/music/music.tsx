@@ -4,13 +4,12 @@ import { PlaylistFilter } from '../components/playlist-filter';
 import { asset } from '../assets';
 import { usePrototypeCopy } from '../prototype-typography';
 import { MusicCard, MusicCover } from './card';
-import { allMusicDirection, articleSection, byId, directions, episodePrograms, featuredIds, guestSection, items, pick, programs, releaseArtistPortraits, sections, tracks, type Item } from './data';
+import { allMusicDirection, articleSection, byId, directions, editorialIds, episodePrograms, featuredIds, guestSection, items, pick, programs, releaseArtistPortraits, sections, tracks, type Item } from './data';
 import { articleReferences, articles, searchMusic, type ArticleBlock, type ArticleLink } from './articles';
 import { catalogLabels, guestCatalogHref, isGuestCatalog, isMusicOverview, musicParent, musicHref as href, stationDetailHref, type MusicRoute } from './navigation';
 import { type Clip, type RecordingState } from './recordings';
 
 const typeNames: Record<string, string> = Object.fromEntries([...sections, guestSection].map(({ id, label }) => [id, label]));
-const editorialIds = ['studio-story', 'sade-story', 'words-story'];
 const mobilePreviewLimit = 4;
 const relatedGroups = [
   { type: 'episode', title: 'Записи эфиров' },

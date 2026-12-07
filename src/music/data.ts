@@ -45,6 +45,8 @@ const episodeCover = 'video-poster.png';
 const winterSelectionDescription = 'Музыкальная подборка нашей редакции для уютного зимнего вечера';
 const wordsStoryDescription = 'Одни и те же строки можно прочитать или спеть. Впечатление может быть разным. Разбираемся, почему так происходит.';
 
+export const editorialIds = ['studio-story', 'sade-story', 'words-story'];
+
 export const featuredIds: Record<string, string[]> = {
   release: ['apina-dance', 'september-zoloto', 'rubalskaya-dama', 'syutkin-to-chto-nado', 'notebook'],
 };
