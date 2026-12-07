@@ -114,29 +114,26 @@
   .now-playing__track { flex: 1; }
   .playlist-overlay,
   .video-overlay {
-    --mobile-overlay-header-height: calc(var(--spacing-48) + 2 * var(--spacing-16));
     --mobile-overlay-background:
       radial-gradient(ellipse 85% 16rem at top right, var(--gradient-page-end) 10%, transparent),
       linear-gradient(160deg, var(--background-secondary) 40%, var(--gradient-page-end));
     padding-block-start: 0;
     background: var(--mobile-overlay-background);
-    scroll-padding-block-start: calc(var(--mobile-overlay-header-height) + var(--spacing-12));
+    scroll-padding-block-start: calc(var(--layout-mobile-header-height) + var(--spacing-12));
   }
   .playlist-overlay { max-width: none; max-height: none; overflow-y: auto; padding-block-end: calc(var(--spacing-32) + env(safe-area-inset-bottom)); }
   .playlist-overlay[open] { gap: var(--spacing-32); }
-  .playlist-overlay__header,
-  .video-overlay__header {
+  .player-overlay__header {
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
-    flex-basis: var(--mobile-overlay-header-height);
+    flex-basis: var(--layout-mobile-header-height);
     width: 100%;
     max-width: none;
-    padding-block: var(--spacing-16);
-    padding-inline: var(--layout-page-margin);
+    padding-block: var(--layout-mobile-top-inset) var(--spacing-12);
+    padding-inline: var(--layout-mobile-header-inline);
   }
-  .playlist-overlay__header::before,
-  .video-overlay__header::before {
+  .player-overlay__header::before {
     content: '';
     position: absolute;
     inset: 0 0 calc(-1 * var(--spacing-12));
@@ -146,13 +143,13 @@
     mask-image: linear-gradient(black calc(100% - var(--spacing-12)), transparent);
     pointer-events: none;
   }
-  .playlist-overlay__header img { width: 101px; height: 48px; }
   .playlist-overlay__body { flex: none; }
   .playlist-overlay__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .playlist-current { display: none; }
   .playlist-sidebar { gap: var(--spacing-16); }
   .playlist-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playlist-filter__trigger { gap: var(--spacing-4); padding-inline: var(--spacing-12); }
+  .playlist-overlay .playlist-filter__trigger { height: var(--spacing-40); padding-block: var(--spacing-8); }
   .playlist-filter:last-child .playlist-filter__menu { inset-inline: auto 0; }
   .playlist-history { overflow: visible; }
   .playlist-track { gap: var(--spacing-12); padding-inline: 0; }

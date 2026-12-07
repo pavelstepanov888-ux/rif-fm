@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react';
 import { asset } from '../assets';
+import { PrototypeScript } from '../prototype-typography';
 
 export function Icon({ name, className = '' }: { name: string; className?: string }) {
   return <span aria-hidden="true" className={`icon icon--${name} ${className}`} style={{ '--icon-url': `url("${asset(`icon-${name}.svg`)}")` } as CSSProperties} />;
@@ -42,7 +43,7 @@ export function Heading({ first, script, level = 2, size = level }: { first: str
   const singleWord = /^\S+$/.test(title);
   return <Tag className={`heading heading--${size}`}>
     <span>{singleWord ? title : first}</span>
-    {!singleWord && <span className="heading__script" data-capitalized={/^\p{Lu}/u.test(script) || undefined}>{script}<img src={asset('underline.svg')} alt="" /></span>}
+    {!singleWord && <span className="heading__script" data-capitalized={/^\p{Lu}/u.test(script) || undefined}><PrototypeScript text={script}/><img src={asset('underline.svg')} alt="" /></span>}
   </Tag>;
 }
 

@@ -1,14 +1,5 @@
-.header__slot {
-  display: flex;
-  justify-content: flex-end;
-}
-
 @media (768px <= width <= 1360px) {
-  .header__inner { gap: var(--spacing-8); }
-  .header__slot { min-width: max-content; }
-  .brand img { width: min(135px, 100%); }
   .header nav { gap: var(--spacing-4); }
-  .header nav a { padding-inline: var(--spacing-8); }
 }
 
 .bottom-sheet {
@@ -19,7 +10,6 @@
   width: 560px;
   height: fit-content;
   max-height: calc(100dvh - var(--spacing-32));
-  border-radius: var(--spacing-24);
   background: var(--background-secondary);
   overscroll-behavior: contain;
 }
@@ -169,7 +159,7 @@
     width: 100%;
     max-width: none;
     max-height: calc(100dvh - var(--spacing-16));
-    border-radius: calc(var(--spacing-24) + var(--spacing-4)) calc(var(--spacing-24) + var(--spacing-4)) 0 0;
+    border-radius: var(--dialog-radius) var(--dialog-radius) 0 0;
   }
 
   .bottom-sheet__content {

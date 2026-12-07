@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { asset } from '../assets';
+import { usePrototypeCopy } from '../prototype-typography';
 import { BottomSheet, Button } from './ui';
 
 const topics = [
@@ -13,6 +14,7 @@ const topics = [
 ] as const;
 
 export function WriteToAir({ onClose }: { onClose: () => void }) {
+  const copy = usePrototypeCopy();
   const [topic, setTopic] = useState<(typeof topics)[number] | null>(null);
   const [messages, setMessages] = useState<Partial<Record<(typeof topics)[number]['title'], string>>>({});
   const [name, setName] = useState('');
@@ -35,7 +37,7 @@ export function WriteToAir({ onClose }: { onClose: () => void }) {
         <img className="write-to-air__confirmation-art" src={asset('write-to-air-confirmation.webp')} alt="" width={960} height={514} />
         <div className="write-to-air__confirmation-copy">
           <h2 ref={heading} tabIndex={-1}>{title}</h2>
-          <p>До встречи в эфире Риф Fm!</p>
+          <p>{copy('До встречи в эфире Риф Fm!')}</p>
         </div>
         <Button type="button" onClick={close}>Хорошо</Button>
       </div> : topic ? <form className="write-to-air__form" onSubmit={event => {

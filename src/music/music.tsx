@@ -2,10 +2,11 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Avatar, Button, Dialog, Heading, Icon } from '../components/ui';
 import { PlaylistFilter } from '../components/playlist-filter';
 import { asset } from '../assets';
+import { usePrototypeCopy } from '../prototype-typography';
 import { MusicCard, MusicCover } from './card';
 import { allMusicDirection, articleSection, byId, directions, episodePrograms, featuredIds, guestSection, items, pick, programs, releaseArtistPortraits, sections, tracks, type Item } from './data';
 import { articleReferences, articles, searchMusic, type ArticleBlock, type ArticleLink } from './articles';
-import { catalogLabels, guestCatalogHref, isGuestCatalog, isMusicOverview, journalHref, musicHref as href, programsHref, stationDetailHref, type MusicRoute } from './navigation';
+import { catalogLabels, guestCatalogHref, isGuestCatalog, isMusicOverview, musicParent, musicHref as href, stationDetailHref, type MusicRoute } from './navigation';
 import { type Clip, type RecordingState } from './recordings';
 
 const typeNames: Record<string, string> = Object.fromEntries([...sections, guestSection].map(({ id, label }) => [id, label]));
@@ -86,34 +87,42 @@ function MediaCard({ item, direction = '', showMeta = true, fromCatalog, guestSp
     subtitle={item.type === 'article' ? item.description : item.subtitle}/>;
 }
 
-type CatalogLink = { href: string; label: string };
+type ShelfAction = { label: string } & ({ href: string } | { onClick: () => void });
 
 function ShelfSection({ title, script, more, children }: {
-  title: string; script?: string; more?: CatalogLink; children: ReactNode;
+  title: string; script?: string; more?: ShelfAction; children: ReactNode;
 }) {
   const heading = [title, script].filter(Boolean).join(' ');
   return <section className="music-section" aria-label={heading}>
     <div className="shelf-heading section__header">
       {script ? <Heading first={title} script={script}/> : <h2>{title}</h2>}
-      {more && <a className="button button--tertiary button--m section__link" href={more.href}>
+      {more && ('href' in more ? <a className="button button--tertiary button--m section__link" href={more.href}>
         {more.label}<Icon name="chevron-right"/>
-      </a>}
+      </a> : <Button type="button" variant="tertiary" className="section__link" iconRight="chevron-right" onClick={more.onClick}>
+        {more.label}
+      </Button>)}
     </div>
     {children}
-    {more && <a className="button button--secondary button--m section__mobile-action" href={more.href}>
+    {more && ('href' in more ? <a className="button button--secondary button--m section__mobile-action" href={more.href}>
       {more.label}<Icon name="chevron-right"/>
-    </a>}
+    </a> : <Button type="button" variant="secondary" className="section__mobile-action" iconRight="chevron-right" onClick={more.onClick}>
+      {more.label}
+    </Button>)}
   </section>;
 }
 
-function Shelf({ title, script, list, more, previewLimit, direction = '', trimPreview = false, fromCatalog, episodeOverview = false }: {
-  title: string; script?: string; list: Item[]; more?: CatalogLink;
+function shelfDesktopColumns(type: Item['type']) {
+  return type === 'guest' ? guestSection.desktopColumns : sections.find(section => section.id === type)?.desktopColumns ?? 4;
+}
+
+export function Shelf({ title, script, list, more, previewLimit, direction = '', trimPreview = false, fromCatalog, episodeOverview = false }: {
+  title: string; script?: string; list: Item[]; more?: ShelfAction;
   previewLimit?: number; direction?: string; trimPreview?: boolean; fromCatalog?: MusicRoute['fromCatalog'];
   episodeOverview?: boolean;
 }) {
   if (!list.length) return null;
   const type = list[0].type;
-  const desktopColumns = type === 'guest' ? guestSection.desktopColumns : sections.find((section) => section.id === type)?.desktopColumns;
+  const desktopColumns = shelfDesktopColumns(type);
   const gridClass = type === 'episode' ? 'episode-grid' : 'music-shelf';
   const preview = more ? list.slice(0, previewLimit ?? desktopColumns) : list;
   return <ShelfSection title={title} script={script} more={preview.length < list.length ? more : undefined}>
@@ -125,6 +134,15 @@ function Shelf({ title, script, list, more, previewLimit, direction = '', trimPr
         : <MediaCard key={item.id} item={item} direction={direction} fromCatalog={fromCatalog}/>)}
     </div>
   </ShelfSection>;
+}
+
+export function CatalogGrid({ type, list, direction, fromCatalog, guestSpecialty }: {
+  type: Item['type']; list: Item[]; direction?: string; fromCatalog?: MusicRoute['fromCatalog']; guestSpecialty?: string;
+}) {
+  return <div className={type === 'episode' ? 'catalog-grid episode-grid' : 'catalog-grid music-shelf'}
+    data-catalog-type={type} data-desktop-columns={shelfDesktopColumns(type)}>
+    {list.map((entry) => <MediaCard key={entry.id} item={entry} direction={direction} fromCatalog={fromCatalog} guestSpecialty={guestSpecialty}/>)}
+  </div>;
 }
 
 function EpisodeList({ title, episodes, direction }: {
@@ -289,9 +307,10 @@ function ArticleObjectLink({ entry, external = false }: { entry: ArticleLink; ex
   }/>;
 }
 
-function ArticleView({ item, direction, backButton, breadcrumbs, fromJournal }: {
-  item: Item; direction: string; backButton: ReactNode; breadcrumbs: ReactNode; fromJournal: boolean;
+function ArticleView({ item, direction, breadcrumbs, fromJournal }: {
+  item: Item; direction: string; breadcrumbs: ReactNode; fromJournal: boolean;
 }) {
+  const copy = usePrototypeCopy();
   const article = articles[item.id];
   const articleBody = useRef<HTMLDivElement>(null);
   const [activeChapter, setActiveChapter] = useState(0);
@@ -330,7 +349,7 @@ function ArticleView({ item, direction, backButton, breadcrumbs, fromJournal }: 
   if (!article) return null;
 
   function renderBlock(block: ArticleBlock) {
-    if (typeof block === 'string') return <p>{block}</p>;
+    if (typeof block === 'string') return <p>{copy(block)}</p>;
     if ('quote' in block) return <blockquote><p>{block.quote}</p></blockquote>;
     if ('reference' in block) return <ArticleObjectLink entry={articleReferences[block.reference]} external/>;
     if ('media' in block) return block.media === 'gallery' ? <Gallery/> : <VideoPreview/>;
@@ -348,10 +367,9 @@ function ArticleView({ item, direction, backButton, breadcrumbs, fromJournal }: 
 
   return <article className="article-page">
     <div className="article-masthead">
-      {backButton}
       {breadcrumbs}
       <header className="article-heading detail-heading">
-        <h1>{item.title}</h1>
+        <h1>{copy(item.title)}</h1>
         <p className="detail-subtitle">{item.subtitle}</p>
       </header>
       <div className="article-cover"><MusicCover item={item}/></div>
@@ -390,18 +408,24 @@ function CoverFeature({ list, allArticles, direction, mobile }: { list: Item[]; 
   </ShelfSection>;
 }
 
-// Match the column breakpoints of .episode-grid in style.css.
-function getDesktopEpisodeLimit() {
-  if (window.matchMedia('(min-width: 1120px)').matches) return 5;
-  if (window.matchMedia('(min-width: 768px)').matches) return 3;
+// Match the column breakpoints of .episode-grid and .music-shelf in style.css.
+function getDesktopEpisodeLimit(width = window.innerWidth) {
+  if (width >= 1120) return 5;
+  if (width >= 768) return 3;
   return null;
 }
 
-export function Music({ route, recordings, onDetailBack }: {
+export function shelfPreviewLimit(type: Item['type'], width: number) {
+  if (type === 'episode') return getDesktopEpisodeLimit(width) ?? 2;
+  const columns = shelfDesktopColumns(type);
+  return columns === 5 && width < 1280 ? 4 : columns;
+}
+
+export function Music({ route, recordings }: {
   route: MusicRoute;
   recordings: RecordingState;
-  onDetailBack?: () => void;
 }) {
+  const copy = usePrototypeCopy();
   const [format, setFormat] = useState('');
   const [guest, setGuest] = useState('');
   const [desktopEpisodeLimit, setDesktopEpisodeLimit] = useState(getDesktopEpisodeLimit);
@@ -422,9 +446,6 @@ export function Music({ route, recordings, onDetailBack }: {
   const guestFilter = guestOptions.find((option) => option.id === route.guestSpecialty) ?? guestOptions[0];
   const guestSpecialty = guestFilter.id;
   const stationCatalog = programsCatalog ? 'programs' : guestsCatalog ? 'guests' : journalCatalog ? 'journal' : undefined;
-  const catalogBackHref = route.page === 'catalog' && section && !guestsCatalog && !route.fromCatalog
-    ? direction ? href('direction', directionId) : href()
-    : undefined;
   const all = direction ? items.filter((entry) => entry.direction === direction.title || entry.extraDirections?.includes(direction.title)) : items;
   const overview = direction ? all : all.filter((entry) => !featuredIds[entry.type] || featuredIds[entry.type].includes(entry.id));
   const showOverview = route.page === 'home' || (isMusicOverview(route) && direction !== undefined);
@@ -455,20 +476,11 @@ export function Music({ route, recordings, onDetailBack }: {
     ...guestEpisodes.flatMap((episode) => [episode.id, episodePrograms[episode.id]].filter(Boolean)),
   ])]);
   const articlePage = route.page === 'detail' && item?.type === 'article';
-  const parent = route.fromCatalog === 'guests' ? { href: guestCatalogHref(guestSpecialty), label: 'Гости' }
-    : route.fromCatalog === 'programs' ? { href: programsHref, label: 'Программы' }
-    : fromJournal ? { href: journalHref, label: 'Журнал' }
-    : { href: href(), label: 'Музыка' };
-  const backHref = catalogBackHref ?? (direction ? href('direction', directionId) : parent.href);
-  const backButton = <Button type="button" variant="secondary" icon="chevron-right" iconOnly
-    className="music-back" aria-label="Назад" onClick={() => {
-      if (route.page === 'detail' && onDetailBack) onDetailBack();
-      else location.hash = backHref;
-    }}/>;
+  const parent = musicParent(route);
   const breadcrumbs = !isMusicOverview(route) && !stationCatalog && <nav className="breadcrumbs" aria-label="Хлебные крошки">
     <a href={parent.href}>{parent.label}</a><span aria-hidden="true">/</span>
     {direction && <><a href={href('direction', directionId)}>{direction.title}</a><span aria-hidden="true">/</span></>}
-    <span aria-current="page">{route.page === 'catalog' ? [section?.title, section?.script].filter(Boolean).join(' ') : item && (route.fromCatalog && !articlePage ? item.title : typeNames[item.type])}</span>
+    <span aria-current="page">{copy(route.page === 'catalog' ? [section?.title, section?.script].filter(Boolean).join(' ') : item ? (route.fromCatalog && !articlePage ? item.title : typeNames[item.type]) : '')}</span>
   </nav>;
   const musicChips = <FilterChips options={musicDirectionOptions} selected={directionId} label="Музыкальные направления"/>;
   const guestChips = guestsCatalog && <FilterChips options={guestOptions} selected={guestSpecialty}
@@ -476,7 +488,6 @@ export function Music({ route, recordings, onDetailBack }: {
 
   return (
     <main className={`container music-main music-main--${route.page}${stationCatalog ? ' music-main--station-catalog' : ''}`} id="music-content" tabIndex={-1}>
-      {catalogBackHref && backButton}
       {!articlePage && breadcrumbs}
 
       {showOverview && <>
@@ -511,27 +522,24 @@ export function Music({ route, recordings, onDetailBack }: {
           <PlaylistFilter id="recordings-guest" label="Гость" value={guest}
             options={[{ id: '', label: 'Все гости' }, ...guests.map(({ id, title }) => ({ id, label: title }))]} onChange={setGuest}/>
         </div>}
-        {catalog.length ? <div className={section.id === 'episode' ? 'catalog-grid episode-grid' : 'catalog-grid music-shelf'}
-          data-catalog-type={section.id} data-desktop-columns={section.desktopColumns}>
-          {catalog.map((entry) => <MediaCard key={entry.id} item={entry} direction={directionId} fromCatalog={stationCatalog} guestSpecialty={guestSpecialty}/>)}
-        </div> : <div className="empty">
+        {catalog.length ? <CatalogGrid type={section.id} list={catalog} direction={directionId} fromCatalog={stationCatalog}
+          guestSpecialty={guestSpecialty}/> : <div className="empty">
           <h2>Материалы не найдены</h2>
           {section.id === 'episode' && (format || guest) && <Button variant="secondary" onClick={() => { setFormat(''); setGuest(''); }}>Сбросить фильтры</Button>}
         </div>}
       </>}
 
       {route.page === 'detail' && item && <>
-        {item.type === 'article' ? <ArticleView key={item.id} item={item} direction={directionId} backButton={backButton} breadcrumbs={breadcrumbs} fromJournal={fromJournal}/> : <>
+        {item.type === 'article' ? <ArticleView key={item.id} item={item} direction={directionId} breadcrumbs={breadcrumbs} fromJournal={fromJournal}/> : <>
           <header className={'detail-hero detail-hero--' + item.type}>
             <div className="detail-visual">
-              {backButton}
               <div className="detail-art">
                 <MusicCover item={item}/>
               </div>
             </div>
             <div className="detail-copy">
               <div className="detail-heading">
-                <h1>{item.title}</h1>
+                <h1>{copy(item.title)}</h1>
                 {person && <p className="detail-subtitle detail-byline">
                   <span aria-hidden="true"><Avatar name={person.name} src={person.portrait ? asset(person.portrait) : undefined}/></span>
                   <span>{person.name}</span>
@@ -539,7 +547,7 @@ export function Music({ route, recordings, onDetailBack }: {
                 {detailSubtitle && <p className="detail-subtitle">{detailSubtitle}</p>}
               </div>
               <div className="detail-description">
-                {item.description.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                {item.description.split('\n\n').map((paragraph, index) => <p key={index}>{copy(paragraph)}</p>)}
               </div>
               {isRelease && <a className="button button--primary button--m" href={searchMusic(item.subtitle + ' ' + item.title)} target="_blank" rel="noreferrer">Открыть в Яндекс Музыке</a>}
               {isEpisode && (item.host || episodeGuests.length > 0) && <div className="episode-credits">

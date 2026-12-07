@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { asset } from '../assets';
+import { usePrototypeCopy } from '../prototype-typography';
 import { liveTrack } from '../playlist-data';
 import { Button, Dialog, Heading, Hosts, Icon, LiveLabel, Volume, Wave } from './ui';
 
@@ -72,6 +73,7 @@ export function DesktopPlayer({ onOpenPlaylist, playlistOpen }: { onOpenPlaylist
 }
 
 export function VideoOverlay() {
+  const copy = usePrototypeCopy();
   const { videoOpen, closeVideo, volume } = useRadio();
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
@@ -85,8 +87,8 @@ export function VideoOverlay() {
     if(playing) videoRef.current?.pause();
     else void videoRef.current?.play().catch(() => setError(true));
   };
-  return <Dialog label="Видеотрансляция Риф Fm" onClose={closeVideo} animated className="video-overlay">{close => <>
-    <div className="video-overlay__header container"><img src={asset('logo-header.svg')} width="135" height="64" alt="Риф Fm" /><Button variant="secondary" icon="chevron-down" iconOnly aria-label="Свернуть трансляцию" onClick={close} /></div>
+  return <Dialog label={copy('Видеотрансляция Риф Fm')} onClose={closeVideo} animated className="video-overlay">{close => <>
+    <div className="video-overlay__header player-overlay__header container"><img src={asset('logo-header.svg')} width="135" height="64" alt={copy('Риф Fm')} /><Button variant="secondary" icon="chevron-down" iconOnly aria-label="Свернуть трансляцию" onClick={close} /></div>
     <div className="video-overlay__body container"><div className="video-overlay__grid"><div className="video-column"><div className="video-frame">
       <video ref={videoRef} src={videoUrl || undefined} poster={asset('video-poster.png')} playsInline onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setError(true)} />
       <span className="video-badge"><i />В эфире</span>

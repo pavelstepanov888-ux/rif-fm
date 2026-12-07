@@ -1,4 +1,5 @@
 import { asset } from '../assets';
+import { usePrototypeCopy } from '../prototype-typography';
 import { Icon } from './ui';
 
 const socialNames = { vk: 'ВКонтакте', rutube: 'Rutube', max: 'MAX', dzen: 'Дзен' };
@@ -8,20 +9,22 @@ const documents = ['Политика конфиденциальности', 'П�
 
 type SocialLinks = Partial<Record<keyof typeof socialNames, string>>;
 
-export function Socials({ footer = false, links, onMissing }: {
+export function Socials({ footer = false, all = footer, links, onMissing }: {
   footer?: boolean;
+  all?: boolean;
   links?: SocialLinks;
   onMissing: (name: string) => void;
 }) {
-  const networks = footer ? footerNetworks : contactNetworks;
+  const copy = usePrototypeCopy();
+  const networks = all ? footerNetworks : contactNetworks;
   return <div className={`socials ${footer ? 'socials--footer' : ''}`}>
     {networks.map(network => {
       const url = links?.[network];
       const name = socialNames[network];
       const icon = <Icon name={network} />;
       return url
-        ? <a key={network} className="social-button" href={url} target="_blank" rel="noopener noreferrer" aria-label={`Риф Fm — ${name} (откроется в новой вкладке)`}>{icon}</a>
-        : <button key={network} type="button" className="social-button" aria-label={`Риф Fm — ${name}`} onClick={() => onMissing(name)}>{icon}</button>;
+        ? <a key={network} className="social-button" href={url} target="_blank" rel="noopener noreferrer" aria-label={copy(`Риф Fm — ${name} (откроется в новой вкладке)`)}>{icon}</a>
+        : <button key={network} type="button" className="social-button" aria-label={copy(`Риф Fm — ${name}`)} onClick={() => onMissing(name)}>{icon}</button>;
     })}
   </div>;
 }
@@ -32,10 +35,11 @@ export function Footer({ stationUrl = '', socialLinks, onPending, onMissingSocia
   onPending: (title: string) => void;
   onMissingSocial: (name: string) => void;
 }) {
+  const copy = usePrototypeCopy();
   return <footer className="footer">
     <div className="container footer__inner">
-      <a href={`${stationUrl}#air`} className="footer__logo" aria-label="Риф Fm — к эфиру">
-        <img src={asset('logo-footer.svg')} alt="Риф Fm — на волне моего сердца, 95,2 Fm" width="280" height="280" loading="lazy" />
+      <a href={`${stationUrl}#air`} className="footer__logo" aria-label={copy('Риф Fm — к эфиру')}>
+        <img src={asset('logo-footer.svg')} alt={copy('Риф Fm — на волне моего сердца, 95,2 Fm')} width="280" height="280" loading="lazy" />
       </a>
       <div className="footer__right">
         <div className="footer__columns">
@@ -57,7 +61,7 @@ export function Footer({ stationUrl = '', socialLinks, onPending, onMissingSocia
           </div>
         </div>
         <div className="footer__bottom">
-          <p>© 2026 Радиостанция Риф Fm · 95,2 Fm</p>
+          <p>{copy('© 2026 Радиостанция Риф Fm · 95,2 Fm')}</p>
           <Socials footer links={socialLinks} onMissing={onMissingSocial} />
         </div>
       </div>

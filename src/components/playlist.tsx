@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { asset } from '../assets';
+import { usePrototypeCopy } from '../prototype-typography';
 import { getPlaylistTracks, liveDay, liveTrack, playlistDays, playlistTimeRanges } from '../playlist-data';
 import { PlaylistFilter } from './playlist-filter';
 import { PlayControl } from './player';
@@ -11,6 +12,7 @@ const dayOptions = [...playlistDays].reverse().map(day => ({
 }));
 
 export function PlaylistOverlay({ onClose }: { onClose: () => void }) {
+  const copy = usePrototypeCopy();
   const [selectedDay, setSelectedDay] = useState(liveDay);
   const [selectedRange, setSelectedRange] = useState('all');
   const list = useRef<HTMLDivElement>(null);
@@ -21,8 +23,8 @@ export function PlaylistOverlay({ onClose }: { onClose: () => void }) {
   const resetFilters = () => { setSelectedDay(liveDay); setSelectedRange('all'); resetScroll(); document.getElementById('playlist-day')?.focus(); };
 
   return <Dialog label="Что звучало" onClose={onClose} closeOnBackdrop={false} animated className="playlist-overlay">{close => <>
-    <div className="playlist-overlay__header container">
-      <a href="#air" onClick={close} aria-label="Риф Fm — к эфиру"><img src={asset('logo-header.svg')} width="135" height="64" alt="Риф Fm" /></a>
+    <div className="playlist-overlay__header player-overlay__header container">
+      <a href="#air" onClick={close} aria-label={copy('Риф Fm — к эфиру')}><img src={asset('logo-header.svg')} width="135" height="64" alt={copy('Риф Fm')} /></a>
       <Button variant="secondary" icon="chevron-down" iconOnly aria-label="Свернуть плейлист" onClick={close} />
     </div>
     <div className="playlist-overlay__body container" data-figma-node="1104:123555">

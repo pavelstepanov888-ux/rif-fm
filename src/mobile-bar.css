@@ -6,7 +6,15 @@
   font-display: swap;
 }
 
+.header :is(.header__back, .header__search--mobile) { display: none; }
+
 @media (max-width: 767px) {
+  :root {
+    --layout-mobile-top-inset: max(var(--spacing-12), env(safe-area-inset-top));
+    --layout-mobile-header-inline: var(--layout-page-margin);
+    --layout-mobile-header-control-size: var(--spacing-40);
+    --layout-mobile-header-height: calc(var(--layout-mobile-top-inset) + var(--layout-mobile-header-control-size) + var(--spacing-12));
+  }
   html { width: 100%; max-width: 100%; overflow-x: hidden; overscroll-behavior-x: none; }
   body { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; overscroll-behavior-x: none; }
   #root { width: 100%; max-width: 100%; min-width: 0; }
@@ -16,6 +24,34 @@
   .footer__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__columns > div { min-width: 0; }
   .footer__columns a, .footer__columns button { max-width: 100%; overflow-wrap: anywhere; }
+
+  .header:not([data-section="air"]) {
+    display: block;
+    height: var(--layout-mobile-header-height);
+    padding-block: var(--layout-mobile-top-inset) var(--spacing-12);
+    background: var(--background-secondary);
+  }
+  .header .header__inner {
+    display: flex;
+    height: auto;
+    gap: var(--spacing-16);
+  }
+  .header .brand img,
+  .player-overlay__header img { width: auto; height: var(--layout-mobile-header-control-size); }
+  .header .header__back .icon { transform: scaleX(-1); }
+  .header :is(.header__back, .header__search--mobile) { display: inline-flex; }
+  .header :is(.header__back, .header__search--mobile),
+  .hero__visual > .hero__search,
+  .player-overlay__header > .button--icon,
+  .search-dialog__header > .button--icon {
+    width: var(--layout-mobile-header-control-size);
+    height: var(--layout-mobile-header-control-size);
+    padding: var(--spacing-8);
+  }
+  .header :is(nav, .header__write-to-air, .header__search--desktop) { display: none; }
+  .hero { padding-block-start: var(--layout-mobile-top-inset); }
+  :root .hero__visual .slogan { display: none; }
+  .hero__visual > .hero__search { display: inline-flex; pointer-events: auto; }
 
   .mobile-bar {
     display: block;

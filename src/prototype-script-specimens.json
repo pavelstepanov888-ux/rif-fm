@@ -1,0 +1,328 @@
+{
+  "sauber": {
+    "Риф FM": {
+      "file": "specimen-sauber-rif-fm.png",
+      "width": 963,
+      "height": 249,
+      "em": 4.9968,
+      "descent": 0.3061
+    },
+    "песни": {
+      "file": "specimen-sauber-song.png",
+      "width": 570,
+      "height": 114,
+      "em": 2.9576,
+      "descent": 0.0259
+    },
+    "эфире": {
+      "file": "specimen-sauber-air.png",
+      "width": 642,
+      "height": 230,
+      "em": 3.3312,
+      "descent": 0.3061
+    },
+    "контакты": {
+      "file": "specimen-sauber-contacts.png",
+      "width": 1059,
+      "height": 115,
+      "em": 5.4949,
+      "descent": 0.0363
+    },
+    "редакции": {
+      "file": "specimen-sauber-editorial.png",
+      "width": 982,
+      "height": 244,
+      "em": 5.0954,
+      "descent": 0.3061
+    },
+    "о музыке": {
+      "file": "specimen-sauber-about-music.png",
+      "width": 923,
+      "height": 176,
+      "em": 4.7892,
+      "descent": 0.3476
+    },
+    "программы": {
+      "file": "specimen-sauber-programs.png",
+      "width": 1192,
+      "height": 167,
+      "em": 6.185,
+      "descent": 0.3061
+    },
+    "релизы": {
+      "file": "specimen-sauber-releases.png",
+      "width": 755,
+      "height": 174,
+      "em": 3.9175,
+      "descent": 0.3373
+    },
+    "эфиров": {
+      "file": "specimen-sauber-recordings.png",
+      "width": 769,
+      "height": 243,
+      "em": 3.9902,
+      "descent": 0.3061
+    },
+    "На волне": {
+      "file": "specimen-sauber-slogan-wave.png",
+      "width": 951,
+      "height": 199,
+      "em": 4.9345,
+      "descent": 0.0467
+    },
+    "моего сердца": {
+      "file": "specimen-sauber-slogan-heart.png",
+      "width": 1341,
+      "height": 244,
+      "em": 6.9581,
+      "descent": 0.3061
+    },
+    "95,2 FM": {
+      "file": "specimen-sauber-slogan-frequency.png",
+      "width": 1000,
+      "height": 223,
+      "em": 5.1888,
+      "descent": 0.192
+    },
+    "эфира": {
+      "file": "specimen-sauber-schedule-air.png",
+      "width": 673,
+      "height": 230,
+      "em": 3.492,
+      "descent": 0.3061
+    },
+    "выбираем": {
+      "file": "specimen-sauber-choose.png",
+      "width": 1009,
+      "height": 250,
+      "em": 5.2355,
+      "descent": 0.3061
+    },
+    "слушать": {
+      "file": "specimen-sauber-listen.png",
+      "width": 907,
+      "height": 175,
+      "em": 4.7062,
+      "descent": 0.3476
+    },
+    "Песня": {
+      "file": "specimen-sauber-quote-song.png",
+      "width": 614,
+      "height": 198,
+      "em": 3.1859,
+      "descent": 0.0519
+    },
+    "уважения.": {
+      "file": "specimen-sauber-quote-respect.png",
+      "width": 1048,
+      "height": 251,
+      "em": 5.4378,
+      "descent": 0.3476
+    },
+    "Человек": {
+      "file": "specimen-sauber-quote-person.png",
+      "width": 825,
+      "height": 210,
+      "em": 4.2807,
+      "descent": 0.1142
+    },
+    "тоже.": {
+      "file": "specimen-sauber-quote-too.png",
+      "width": 628,
+      "height": 114,
+      "em": 3.2585,
+      "descent": 0.0259
+    },
+    "01": {
+      "file": "specimen-sauber-choice-01.png",
+      "width": 305,
+      "height": 187,
+      "em": 1.5826,
+      "descent": 0.0519
+    },
+    "02": {
+      "file": "specimen-sauber-choice-02.png",
+      "width": 310,
+      "height": 187,
+      "em": 1.6085,
+      "descent": 0.0519
+    },
+    "03": {
+      "file": "specimen-sauber-choice-03.png",
+      "width": 326,
+      "height": 186,
+      "em": 1.6915,
+      "descent": 0.0519
+    },
+    "04": {
+      "file": "specimen-sauber-choice-04.png",
+      "width": 327,
+      "height": 191,
+      "em": 1.6967,
+      "descent": 0.0519
+    }
+  },
+  "illusion": {
+    "Риф FM": {
+      "file": "specimen-illusion-rif-fm.png",
+      "width": 1236,
+      "height": 318,
+      "em": 5.1487,
+      "descent": 0.4457
+    },
+    "песни": {
+      "file": "specimen-illusion-song.png",
+      "width": 669,
+      "height": 144,
+      "em": 2.7868,
+      "descent": 0.0542
+    },
+    "эфире": {
+      "file": "specimen-illusion-air.png",
+      "width": 730,
+      "height": 318,
+      "em": 3.0409,
+      "descent": 0.4457
+    },
+    "контакты": {
+      "file": "specimen-illusion-contacts.png",
+      "width": 1296,
+      "height": 145,
+      "em": 5.3986,
+      "descent": 0.05
+    },
+    "редакции": {
+      "file": "specimen-illusion-editorial.png",
+      "width": 1139,
+      "height": 313,
+      "em": 4.7446,
+      "descent": 0.4457
+    },
+    "о музыке": {
+      "file": "specimen-illusion-about-music.png",
+      "width": 1124,
+      "height": 231,
+      "em": 4.6822,
+      "descent": 0.4082
+    },
+    "программы": {
+      "file": "specimen-illusion-programs.png",
+      "width": 1390,
+      "height": 240,
+      "em": 5.7902,
+      "descent": 0.4457
+    },
+    "релизы": {
+      "file": "specimen-illusion-releases.png",
+      "width": 871,
+      "height": 239,
+      "em": 3.6283,
+      "descent": 0.4457
+    },
+    "эфиров": {
+      "file": "specimen-illusion-recordings.png",
+      "width": 902,
+      "height": 321,
+      "em": 3.7574,
+      "descent": 0.4457
+    },
+    "На волне": {
+      "file": "specimen-illusion-slogan-wave.png",
+      "width": 1221,
+      "height": 227,
+      "em": 5.0862,
+      "descent": 0.0542
+    },
+    "моего сердца": {
+      "file": "specimen-illusion-slogan-heart.png",
+      "width": 1597,
+      "height": 313,
+      "em": 6.6525,
+      "descent": 0.4457
+    },
+    "95,2 FM": {
+      "file": "specimen-illusion-slogan-frequency.png",
+      "width": 1102,
+      "height": 252,
+      "em": 4.5905,
+      "descent": 0.2124
+    },
+    "эфира": {
+      "file": "specimen-illusion-schedule-air.png",
+      "width": 750,
+      "height": 318,
+      "em": 3.1242,
+      "descent": 0.4457
+    },
+    "выбираем": {
+      "file": "specimen-illusion-choose.png",
+      "width": 1180,
+      "height": 321,
+      "em": 4.9154,
+      "descent": 0.4457
+    },
+    "слушать": {
+      "file": "specimen-illusion-listen.png",
+      "width": 1100,
+      "height": 229,
+      "em": 4.5822,
+      "descent": 0.4082
+    },
+    "Песня": {
+      "file": "specimen-illusion-quote-song.png",
+      "width": 781,
+      "height": 233,
+      "em": 3.2533,
+      "descent": 0.1208
+    },
+    "уважения.": {
+      "file": "specimen-illusion-quote-respect.png",
+      "width": 1286,
+      "height": 312,
+      "em": 5.357,
+      "descent": 0.4082
+    },
+    "Человек": {
+      "file": "specimen-illusion-quote-person.png",
+      "width": 1083,
+      "height": 227,
+      "em": 4.5114,
+      "descent": 0.0542
+    },
+    "тоже.": {
+      "file": "specimen-illusion-quote-too.png",
+      "width": 766,
+      "height": 142,
+      "em": 3.1909,
+      "descent": 0.0375
+    },
+    "01": {
+      "file": "specimen-illusion-choice-01.png",
+      "width": 253,
+      "height": 206,
+      "em": 1.0539,
+      "descent": 0.0375
+    },
+    "02": {
+      "file": "specimen-illusion-choice-02.png",
+      "width": 275,
+      "height": 203,
+      "em": 1.1455,
+      "descent": 0.0292
+    },
+    "03": {
+      "file": "specimen-illusion-choice-03.png",
+      "width": 262,
+      "height": 212,
+      "em": 1.0914,
+      "descent": 0.0666
+    },
+    "04": {
+      "file": "specimen-illusion-choice-04.png",
+      "width": 283,
+      "height": 211,
+      "em": 1.1789,
+      "descent": 0.0583
+    }
+  }
+}

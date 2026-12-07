@@ -18,7 +18,7 @@ const tabs = [
 ] as const;
 
 function TabBar({ moreOpen, onMore, writeToAirOpen, onWriteToAir, musicHref, activeSection }: TabBarProps) {
-  const moreActive = activeSection === 'programs' || activeSection === 'guests' || activeSection === 'journal';
+  const moreActive = !tabs.some(tab => tab.id === activeSection);
   return <nav className="tab-bar" aria-label="Мобильная навигация" data-figma-component="1030:316712">
     {tabs.map(tab => <a key={tab.id} className="tab-bar__item" href={tab.id === 'music' ? musicHref : `#${tab.id}`} aria-current={tab.id === activeSection ? 'page' : undefined} data-figma-component="1030:316627"><span className="tab-bar__icon"><Icon name={tab.icon} /></span><span>{tab.label}</span></a>)}
     <button type="button" className="tab-bar__item" aria-label="Написать в эфир" aria-haspopup="dialog" aria-expanded={writeToAirOpen} onClick={onWriteToAir}>

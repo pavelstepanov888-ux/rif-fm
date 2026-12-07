@@ -1,12 +1,22 @@
-import { byId } from './data';
+import { byId, directions, items, sections } from './data';
 
 type MusicPage = 'home' | 'direction' | 'catalog' | 'detail';
 type StationCatalog = 'programs' | 'guests' | 'journal';
 export type MusicRoute = { page: MusicPage; id: string; direction: string; fromCatalog?: StationCatalog; guestSpecialty?: string };
-export type StationSection = 'air' | 'music' | StationCatalog;
+export const stationPageLinks = [
+  { id: 'schedule', title: 'Расписание', href: '#schedule' },
+  { id: 'contacts', title: 'Контакты', href: '#contacts' },
+  { id: 'about', title: 'О радиостанции', href: '#about' },
+] as const;
+export type StationPageId = typeof stationPageLinks[number]['id'];
+export type StationSection = 'air' | 'music' | StationCatalog | StationPageId;
 export const programsHref = '#programs';
 export const guestsHref = '#guests';
 export const journalHref = '#journal';
+
+export function readStationPage(hash: string) {
+  return stationPageLinks.find(page => page.href === hash)?.id;
+}
 
 export function isMusicOverview(route: MusicRoute | null) {
   return route?.page === 'home' || route?.page === 'direction';
@@ -35,6 +45,28 @@ export function musicHref(page: MusicPage = 'home', id = '', direction = '') {
 
 export function guestCatalogHref(specialty: string) {
   return specialty ? '#' + new URLSearchParams({ page: 'catalog', id: 'guest', specialty }) : guestsHref;
+}
+
+export function musicParent(route: MusicRoute) {
+  switch (route.fromCatalog) {
+    case 'guests': {
+      const specialty = route.guestSpecialty ?? '';
+      const knownSpecialty = items.some(item => item.type === 'guest' && item.subtitle === specialty);
+      return { href: guestCatalogHref(knownSpecialty ? specialty : ''), label: 'Гости' };
+    }
+    case 'programs': return { href: programsHref, label: 'Программы' };
+    case 'journal': return { href: journalHref, label: 'Журнал' };
+    default: return { href: musicHref(), label: 'Музыка' };
+  }
+}
+
+export function musicBackHref(route: MusicRoute) {
+  const direction = directions.find(entry => entry.id === route.direction);
+  const directionHref = direction && musicHref('direction', direction.id);
+  if (route.page === 'detail' && byId(route.id)) return directionHref || musicParent(route).href;
+  if (route.page === 'catalog' && !route.fromCatalog && sections.some(section => section.id === route.id)) {
+    return directionHref || musicHref();
+  }
 }
 
 export function stationDetailHref(id: string, catalog: StationCatalog, specialty = '') {
