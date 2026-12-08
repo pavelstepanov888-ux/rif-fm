@@ -89,7 +89,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         </div>}
         <div className="music-main search-dialog__results" onClick={openResult}>
           {!hasQuery ? <section className="search-dialog__editorial" aria-labelledby="search-editorial-title">
-              <div className="shelf-heading section__header"><h2 id="search-editorial-title">Выбор редакции</h2></div>
+              <div className="shelf-heading section__header"><h2 id="search-editorial-title">Может быть интересно</h2></div>
               <CatalogGrid type="article" fromCatalog="journal" list={editorialArticles} />
             </section>
             : !shown.length ? <div className="empty"><h2>Ничего не найдено</h2></div>

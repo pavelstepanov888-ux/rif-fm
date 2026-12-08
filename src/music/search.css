@@ -90,6 +90,9 @@
   .search-dialog__results {
     padding: var(--spacing-12) var(--search-inset) max(var(--spacing-32), env(safe-area-inset-bottom));
   }
+  .search-dialog__results:has(> .search-dialog__editorial) {
+    padding-block-start: var(--spacing-24);
+  }
   .search-dialog__editorial > .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
